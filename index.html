@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Udhaar Ledger PRO</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1 id="businessName" contenteditable="true">Shri Ji Raj Industries</h1>
+</header>
+
+<nav>
+  <button onclick="showTab('customer')">Add Customer</button>
+  <button onclick="showTab('entry')">Add Entry</button>
+  <button onclick="showTab('ledger')">View Ledger</button>
+  <button onclick="showTab('pending')">Pending</button>
+  <button onclick="exportData()">Backup</button>
+  <input type="file" onchange="importData(event)">
+</nav>
+
+<!-- CUSTOMER -->
+<section id="customer" class="tab">
+  <h2>Add Customer</h2>
+  <input id="custName" placeholder="Name">
+  <input id="custPhone" placeholder="Phone">
+  <input id="custAddress" placeholder="Address">
+  <button onclick="addCustomer()">Add</button>
+</section>
+
+<!-- ENTRY -->
+<section id="entry" class="tab hidden">
+  <h2>Add Entry</h2>
+
+  <select id="entryCustomer"></select>
+
+  <h3>Order (Debit)</h3>
+  <input type="date" id="orderDate">
+  <input id="itemDesc" placeholder="Item">
+  <input type="number" id="qty" placeholder="Qty">
+  <input type="number" id="amount" placeholder="Amount">
+  <button onclick="addOrder()">Add Order</button>
+
+  <h3>Payment (Credit)</h3>
+  <input type="date" id="payDate">
+  <input type="number" id="payAmount" placeholder="Amount">
+  <input id="note" placeholder="Note">
+  <button onclick="addPayment()">Add Payment</button>
+</section>
+
+<!-- LEDGER -->
+<section id="ledger" class="tab hidden">
+  <h2>Ledger</h2>
+
+  <input id="search" placeholder="Search..." onkeyup="filterCustomer()">
+  <select id="ledgerCustomer" onchange="showLedger()"></select>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Balance</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="ledgerTable"></tbody>
+  </table>
+
+  <h3 id="finalBalance"></h3>
+
+  <button onclick="printLedger()">Print</button>
+  <button onclick="downloadPDF()">Download PDF</button>
+  <button onclick="sendWhatsApp()">Send WhatsApp</button>
+</section>
+
+<!-- PENDING -->
+<section id="pending" class="tab hidden">
+  <h2>Pending List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Debit</th>
+        <th>Credit</th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+    <tbody id="pendingTable"></tbody>
+  </table>
+</section>
+
+<script src="app.js"></script>
+
+</body>
+</html>
